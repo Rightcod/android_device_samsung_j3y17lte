@@ -6,10 +6,12 @@ set -euo pipefail
 # then generates vendor/samsung/j3y17lte via crDroid/Lineage python extract_utils.
 
 MY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ANDROID_ROOT="${MY_DIR}/../../.."
+ANDROID_ROOT="$(cd "${MY_DIR}/../../.." && pwd)"
 TMP_DIR="${ANDROID_ROOT}/vendor/samsung/tmp/sources"
 MERGED_SRC="${TMP_DIR}/j3y17lte_merged"
 mkdir -p "${TMP_DIR}"
+cd "${MY_DIR}"
+export PYTHONPATH="${ANDROID_ROOT}/tools/extract-utils${PYTHONPATH:+:${PYTHONPATH}}"
 
 if [ ! -d "${TMP_DIR}/j3y17lte_dump" ]; then
     echo "[*] Cloning SM-J330F Pie Treble dump (obedtech0/samsung_j3y17lte_dump)..."
