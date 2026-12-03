@@ -1,0 +1,4 @@
+# Mali-T720 DVFS floor hook for Mesa/Panfrost on kbase r29p0
+# Leaves idle scaling active (350-830 MHz), allows runtime lock via setprop debug.gpu.min_lock.
+on property:debug.gpu.min_lock=*
+    write /sys/devices/11400000.mali/dvfs_min_lock ${debug.gpu.min_lock}

@@ -1,0 +1,10 @@
+# 64-bit Mesa/Panfrost (kbase r29p0) + libdrm-kbase + 64-bit mapper@2.0 passthrough
+# Source: manoedinata/proprietary_vendor_samsung_j4lte (branch stock-arm64) & mesa-kbase-j4lte
+vendor/lib64/egl/libEGL_mesa.so
+vendor/lib64/egl/libGLESv1_CM_mesa.so
+vendor/lib64/egl/libGLESv2_mesa.so
+vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so
+vendor/lib64/libc++_shared.so
+vendor/lib64/libdrm.so
+vendor/lib64/libgallium_dri.so
+vendor/lib64/libglapi.so
