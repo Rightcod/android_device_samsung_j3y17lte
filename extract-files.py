@@ -45,6 +45,9 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.samsung.hardware.radio.sechook@1.0',
     ): lib_fixup_vendor_suffix,
     (
+        'android.hardware.configstore-utils',
+        'android.hardware.configstore@1.0',
+        'android.hardware.configstore@1.1',
         'camera.device@1.0-impl',
         'camera.device@3.2-impl',
         'camera.device@3.3-impl',

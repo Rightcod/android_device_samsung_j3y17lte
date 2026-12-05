@@ -71,6 +71,10 @@ PRODUCT_COPY_FILES += \
 # Properties
 -include $(DEVICE_PATH)/vendor_prop.mk
 
+# Memtrack AIDL (HIDL memtrack@1.0 was removed in Android 17)
+PRODUCT_PACKAGES += \
+    android.hardware.memtrack-service.example
+
 # Inherit common Exynos 7570 setup
 $(call inherit-product, device/samsung/universal7570-common/device-common.mk)
 

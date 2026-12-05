@@ -32,6 +32,9 @@ cp -a "${TMP_DIR}/j3y17lte_dump/system/vendor/." "${MERGED_SRC}/system/vendor/"
 # Stage Pie system/lib runtime dependencies omitted in Android 17 / lineage-24.0
 for lib in \
     android.hardware.bluetooth.a2dp@1.0.so \
+    android.hardware.configstore-utils.so \
+    android.hardware.configstore@1.0.so \
+    android.hardware.configstore@1.1.so \
     lib_SoundAlive_play_plus_ver127a.so \
     lib_SoundBooster_ver710.so \
     libfloatingfeature.so \
