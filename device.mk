@@ -16,6 +16,8 @@ TARGET_DEVICE_HAS_PREBUILT_SENSORS := true
 TARGET_DEVICE_HAS_TEEGRIS := true
 TARGET_DEVICE_HAS_SEC_RIL := true
 TARGET_DEVICE_HAS_SEC_GNSS := true
+TARGET_DEVICE_HAS_PREBUILT_CBD := true
+TARGET_DEVICE_HAS_PREBUILT_MEMTRACK := true
 
 # Exynos 7570 3.18 kernel uses legacy /dev/ion ABI
 $(call soong_config_set_bool,libion,legacy_impl,true)

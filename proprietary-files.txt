@@ -4,33 +4,36 @@
 #   power, light, health, vibrator, usb, clearkey drm, software gatekeeper, keymaster@4.1
 
 # Audio
-vendor/bin/hw/android.hardware.audio@2.0-service
+vendor/bin/hw/android.hardware.audio@2.0-service;MODULE_SUFFIX=.j3y17lte
 vendor/etc/init/android.hardware.audio@2.0-service.rc
 vendor/etc/SoundBoosterParam.txt
 vendor/etc/Tfa9896.cnt
 vendor/etc/playback_record_audio_policy_configuration.xml
 vendor/etc/tms_audio_policy_configuration.xml
-vendor/lib/hw/android.hardware.audio.effect@2.0-impl.so
-vendor/lib/hw/android.hardware.audio@2.0-impl.so
-vendor/lib/hw/android.hardware.soundtrigger@2.0-impl.so
-vendor/lib/hw/audio.primary.default.so
+vendor/lib/android.hardware.bluetooth.a2dp@1.0.so
+vendor/lib/hw/android.hardware.audio.effect@2.0-impl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/hw/android.hardware.audio@2.0-impl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/hw/android.hardware.soundtrigger@2.0-impl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/libHMT.so
 vendor/lib/lib_SoundAlive_3DPosition_ver202.so
 vendor/lib/lib_SoundAlive_SRC384_ver320.so
+vendor/lib/lib_SoundAlive_play_plus_ver127a.so
+vendor/lib/lib_SoundBooster_ver710.so
 vendor/lib/lib_soundaliveresampler.so
-vendor/lib/libalsautils.so
-vendor/lib/libnbaio_mono.so
+vendor/lib/libfloatingfeature.so
+vendor/lib/libnbaio_mono.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/libsecaudioinfo.so
+vendor/lib/libsecnativefeature.so
 vendor/lib/libwebrtc_audio_preprocessing.so
 vendor/lib/soundfx/libLifevibes_lvverx.so
 vendor/lib/soundfx/libLifevibes_lvvetx.so
 vendor/lib/soundfx/libaudioeffectoffload.so
-vendor/lib/soundfx/libaudiopreprocessing.so
 vendor/lib/soundfx/libaudiosaplus_sec.so
 vendor/lib/soundfx/libgearvr.so
 vendor/lib/soundfx/libmysound.so
 vendor/lib/soundfx/libmyspace.so
 vendor/lib/soundfx/libplaybackrecorder.so
-vendor/lib/soundfx/libsamsungSoundbooster_plus.so
+vendor/lib/soundfx/libsamsungSoundbooster_plus.so;MODULE_SUFFIX=.j3y17lte
 
 # Audio (NXP LVVEFS parameters)
 vendor/etc/nxp/AzControlParams_SPEAKER.txt
@@ -51,12 +54,18 @@ vendor/etc/bluetooth/bt_did.conf
 vendor/firmware/fimc_is_lib.bin
 vendor/firmware/setfile_3l2.bin
 vendor/firmware/setfile_5e3.bin
+vendor/lib/camera.device@1.0-impl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/camera.device@3.2-impl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/camera.device@3.3-impl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/camera.device@3.4-impl.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/hw/vendor.samsung.hardware.camera.provider@2.4-impl.so
 vendor/lib/libOpenCv.camera.samsung.so
-vendor/lib/libexynosutils.so
-vendor/lib/libexynosv4l2.so
+vendor/lib/libexynosgscaler.so
+vendor/lib/libexynosscaler.so
+vendor/lib/libexynosutils.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/libexynosv4l2.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/libhumantracking_util.camera.samsung.so
-vendor/lib/libion_exynos.so
+vendor/lib/libion_exynos.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/libmpp.so
 vendor/lib/libsmart_cropping.camera.samsung.so
 vendor/lib/libsomp.camera.samsung.so
@@ -65,42 +74,56 @@ vendor/lib/vendor.samsung.camera.device@1.0-impl.so
 vendor/lib/vendor.samsung.camera.device@3.2-impl.so
 vendor/lib/vendor.samsung.camera.device@3.3-impl.so
 vendor/lib/vendor.samsung.camera.device@3.4-impl.so
+vendor/lib/vendor.samsung.hardware.camera.device@1.0.so
+vendor/lib/vendor.samsung.hardware.camera.device@3.2.so
+vendor/lib/vendor.samsung.hardware.camera.device@3.3.so
+vendor/lib/vendor.samsung.hardware.camera.device@3.4.so
+vendor/lib/vendor.samsung.hardware.camera.provider@2.4.so
 
 # Configstore
-vendor/bin/hw/android.hardware.configstore@1.1-service
 vendor/bin/hw/vendor.samsung_slsi.hardware.configstore@1.0-service
-vendor/etc/init/android.hardware.configstore@1.1-service.rc
 vendor/etc/init/vendor.samsung_slsi.hardware.configstore@1.0-service.rc
+vendor/lib/libhwminijail.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/vendor.samsung_slsi.hardware.configstore-utils.so
+vendor/lib/vendor.samsung_slsi.hardware.configstore@1.0.so
 
 # Display / Graphics (32-bit stock allocator + composer + Mali ES 3.2 fallback)
-vendor/bin/hw/android.hardware.graphics.allocator@2.0-service
-vendor/bin/hw/android.hardware.graphics.composer@2.1-service
-vendor/bin/hw/android.hardware.memtrack@1.0-service
+vendor/bin/hw/android.hardware.graphics.allocator@2.0-service;MODULE_SUFFIX=.j3y17lte
+vendor/bin/hw/android.hardware.graphics.composer@2.1-service;MODULE_SUFFIX=.j3y17lte
+vendor/bin/hw/android.hardware.memtrack@1.0-service;MODULE_SUFFIX=.j3y17lte
 vendor/bin/hw/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0-service
 vendor/etc/init/android.hardware.graphics.allocator@2.0-service.rc
 vendor/etc/init/android.hardware.graphics.composer@2.1-service.rc
 vendor/etc/init/android.hardware.memtrack@1.0-service.rc
 vendor/etc/init/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0-service.rc
 vendor/lib/egl/libGLES_mali.so
-vendor/lib/hw/android.hardware.graphics.allocator@2.0-impl.so
+vendor/lib/hw/android.hardware.graphics.allocator@2.0-impl.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/hw/android.hardware.graphics.composer@2.1-impl.so
-vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl.so
-vendor/lib/hw/android.hardware.memtrack@1.0-impl.so
-vendor/lib/hw/gralloc.default.so
+vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/hw/android.hardware.memtrack@1.0-impl.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/hw/memtrack.universal7570.so
-vendor/lib/libcsc.so
-vendor/lib/libgui_vendor.so
-vendor/lib/libhwc2on1adapter.so
-vendor/lib/libhwc2onfbadapter.so
+vendor/lib/libExynosHWCService.so
+vendor/lib/libbufferhubqueue.so
+vendor/lib/libcsc.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/libexynosdisplay.so
+vendor/lib/libgui_vendor.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/libhdmi.so
+vendor/lib/libhwc2on1adapter.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/libhwc2onfbadapter.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/libhwcutils.so
+vendor/lib/libpdx_default_transport.so
+vendor/lib/libremotedesktop_client.knox.samsung.so
+vendor/lib/libvirtualdisplay.so
+vendor/lib/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0.so
 
 # DRM / Widevine / CAS
-vendor/bin/hw/android.hardware.cas@1.0-service
-vendor/bin/hw/android.hardware.drm@1.0-service
+vendor/bin/hw/android.hardware.cas@1.0-service;MODULE_SUFFIX=.j3y17lte
+vendor/bin/hw/android.hardware.drm@1.0-service;MODULE_SUFFIX=.j3y17lte
 vendor/bin/hw/android.hardware.drm@1.1-service.widevine
 vendor/etc/init/android.hardware.cas@1.0-service.rc
 vendor/etc/init/android.hardware.drm@1.0-service.rc
 vendor/etc/init/android.hardware.drm@1.1-service.widevine.rc
-vendor/lib/hw/android.hardware.drm@1.0-impl.so
+vendor/lib/hw/android.hardware.drm@1.0-impl.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/libwvhidl.so
 vendor/lib/mediadrm/libwvdrmengine.so
 
@@ -115,31 +138,33 @@ vendor/lib/hw/android.hardware.gnss@1.1-impl.so
 vendor/lib/hw/gps.default.so
 vendor/lib/hw/vendor.samsung.hardware.gnss@1.0-impl.so
 vendor/lib/libwrappergps.so
+vendor/lib/vendor.samsung.hardware.gnss@1.0.so
 
 # Media / MFC / OpenMAX
-vendor/bin/hw/android.hardware.media.omx@1.0-service
+vendor/bin/hw/android.hardware.media.omx@1.0-service;MODULE_SUFFIX=.j3y17lte
 vendor/etc/init/android.hardware.media.omx@1.0-service_slsi.rc
 vendor/firmware/mfc_fw.bin
 vendor/firmware/mfc_ldfw.bin
 vendor/lib/libstagefright_bufferqueue_helper_vendor.so
-vendor/lib/libstagefright_foundation.so
-vendor/lib/libstagefright_omx_utils.so
+vendor/lib/libstagefright_foundation_sec.so
+vendor/lib/libstagefright_omx_utils.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/libstagefright_omx_vendor.so
 vendor/lib/libstagefright_soft_g711dec.so
 vendor/lib/libstagefright_soft_opusdec.so
 vendor/lib/libstagefright_soft_rawdec.so
 vendor/lib/libstagefright_soft_vorbisdec.so
-vendor/lib/libstagefright_xmlparser.so
+vendor/lib/libstagefright_xmlparser.so;MODULE_SUFFIX=.j3y17lte
 
 # Radio / RIL (Shannon 310)
 vendor/bin/cbd
-vendor/bin/hw/rild
+vendor/bin/hw/rild;MODULE_SUFFIX=.j3y17lte
 vendor/bin/hw/vendor.samsung.hardware.radio.configsvc@1.0-service
 vendor/etc/init/vendor.samsung.hardware.radio.configsvc@1.0-service.rc
 vendor/etc/plmn_delta.bin
 vendor/etc/plmn_delta_chn.bin
 vendor/etc/plmn_delta_hktw.bin
 vendor/etc/plmn_se13.bin
+vendor/lib/libril-samsung.so
 vendor/lib/libsec-ril-dsds.so
 vendor/lib/libsec-ril.so
 vendor/lib/libvndsecril-client.so
@@ -150,20 +175,21 @@ vendor/lib/vendor.samsung.hardware.radio.sechook@1.0_vendor.so
 vendor/lib/vendor.samsung.hardware.radio@1.2_vendor.so
 
 # Sensors
-vendor/bin/hw/android.hardware.sensors@1.0-service
+vendor/bin/hw/android.hardware.sensors@1.0-service;MODULE_SUFFIX=.j3y17lte
 vendor/etc/init/android.hardware.sensors@1.0-service.rc
-vendor/lib/hw/android.hardware.sensors@1.0-impl.so
+vendor/lib/hw/android.hardware.sensors@1.0-impl.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib/hw/sensors.universal7570.so
-vendor/lib/libsensorndkbridge.so
+vendor/lib/libsensorndkbridge.so;MODULE_SUFFIX=.j3y17lte
 
 # Samsung Misc / TEEGRIS / Argos
-vendor/bin/argosd
+vendor/bin/argosd;MODULE_SUFFIX=.j3y17lte
 vendor/bin/tzdaemon
 vendor/bin/tzdaemon_recovery
-vendor/lib/libcrypto.so
+vendor/lib/libcrypto-sec.so
 vendor/lib/libsecpkcs11_engine.so
-vendor/lib/libssl.so
-vendor/lib/libteecl.so
+vendor/lib/libssl-sec.so
+vendor/lib/libteecl.so;MODULE_SUFFIX=.j3y17lte
+vendor/lib/libuuid.so;MODULE_SUFFIX=.j3y17lte
 
 # Wi-Fi (Samsung SCSC mx140 firmware & wlbtd)
 vendor/bin/hw/macloader
@@ -188,8 +214,8 @@ vendor/etc/wlan_vendor_rc
 vendor/lib64/egl/libEGL_mesa.so
 vendor/lib64/egl/libGLESv1_CM_mesa.so
 vendor/lib64/egl/libGLESv2_mesa.so
-vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so
+vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so;MODULE_SUFFIX=.j3y17lte
 vendor/lib64/libc++_shared.so
-vendor/lib64/libdrm.so
+vendor/lib64/libdrm_kbase.so
 vendor/lib64/libgallium_dri.so
 vendor/lib64/libglapi.so

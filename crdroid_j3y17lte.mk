@@ -5,6 +5,9 @@
 #
 
 # SM-J330F launched on Android 7.0 (API 24)
+# Using prebuilt Pie 32-bit OMX service (vendor/bin/hw/android.hardware.media.omx@1.0-service)
+TARGET_SUPPORTS_OMX_SERVICE := false
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_n.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
