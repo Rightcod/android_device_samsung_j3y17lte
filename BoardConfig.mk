@@ -15,6 +15,7 @@ TARGET_SCREEN_HEIGHT := 1280
 TARGET_SCREEN_DENSITY := 320
 
 # Inherit common Exynos 7570 board config
+TARGET_DISABLE_ARM32_MONOLITH_FEATURES := true
 -include device/samsung/universal7570-common/BoardConfigCommon.mk
 
 # Partitions (SM-J330F PIT layout, vendor packaged inside /system/vendor)

@@ -1,22 +1,4 @@
-# SM-J330F device-specific init (TEEGRIS + SCSC links + legacy /vendor symlink safety)
+# SM-J330F device-specific init (TFA9896 amplifier I2C node; 32-bit TEEGRIS daemons omitted on arm64-only)
 on post-fs-data
     chmod 0660 /dev/i2c-0
     chown audio audio /dev/i2c-0
-
-service tz_service /vendor/bin/tzdaemon
-    class core
-    user system
-    group system readproc
-    disabled
-
-service tz_proxy_service /vendor/bin/proxy_daemon
-    class core
-    user system
-    group system inet
-    disabled
-
-on property:sys.tzdaemon=Ready
-    write /proc/iccc_ready 1
-
-on property:init.svc.tz_service=stopped
-    setprop sys.tzdaemon NotReady

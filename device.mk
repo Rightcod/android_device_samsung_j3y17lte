@@ -8,16 +8,20 @@ DEVICE_PATH := device/samsung/j3y17lte
 
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 
-# Prebuilt stock SM-J330F 32-bit binderized HIDL services paired with 64-bit framework & Mesa-Panfrost
-TARGET_DEVICE_HAS_PREBUILT_AUDIO_HAL := true
-TARGET_DEVICE_HAS_PREBUILT_GRAPHICS := true
+# Pure 64-bit (arm64-only) native source HALs paired with Mesa-Panfrost
+TARGET_DEVICE_HAS_PREBUILT_AUDIO_HAL := false
+TARGET_DEVICE_HAS_OSS_AUDIO_HAL := true
+TARGET_DEVICE_HAS_TFA_AMP := true
+TARGET_DEVICE_HAS_PREBUILT_GRAPHICS := false
 TARGET_DEVICE_HAS_PREBUILT_CAMERA := true
-TARGET_DEVICE_HAS_PREBUILT_SENSORS := true
+TARGET_DEVICE_HAS_PREBUILT_SENSORS := false
 TARGET_DEVICE_HAS_TEEGRIS := true
-TARGET_DEVICE_HAS_SEC_RIL := true
-TARGET_DEVICE_HAS_SEC_GNSS := true
-TARGET_DEVICE_HAS_PREBUILT_CBD := true
+TARGET_DEVICE_HAS_SEC_RIL := false
+TARGET_DEVICE_HAS_SEC_GNSS := false
+TARGET_DEVICE_HAS_PREBUILT_CBD := false
 TARGET_DEVICE_HAS_PREBUILT_MEMTRACK := true
+BOARD_USE_VNDSECRIL := true
+TARGET_DISABLE_ARM32_MONOLITH_FEATURES := true
 
 # Exynos 7570 3.18 kernel uses legacy /dev/ion ABI
 $(call soong_config_set_bool,libion,legacy_impl,true)
@@ -62,7 +66,11 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
-# Init scripts (SCSC wlbtd, TEEGRIS tzdaemon, Mali DVFS tuning)
+# Audio mixer paths (SM-J330F COD3026X + TFA9896)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/audio/mixer_paths_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
+
+# Init scripts (SCSC wlbtd, Mali DVFS tuning)
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/rootdir/etc/wifi_slsi.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wifi_slsi.rc \
     $(DEVICE_PATH)/rootdir/etc/init.j3y17lte.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.j3y17lte.rc \
