@@ -19,9 +19,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/samsung_slsi/libbt \
     hardware/samsung_slsi/scsc_wifibt/wifi_hal \
     hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib \
-    hardware/google/pixel/power-libperfmgr \
-    hardware/samsung_slsi-linaro/exynos \
-    hardware/samsung_slsi-linaro/graphics
+    hardware/google/pixel/power-libperfmgr
 
 # crDroid 17 UI / 2GB RAM optimizations
 TARGET_SUPPORTS_BLUR := false

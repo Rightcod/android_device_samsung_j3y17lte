@@ -22,8 +22,6 @@ namespace_imports = [
     'device/samsung/universal7570-common',
     'device/samsung/j3y17lte',
     'hardware/samsung',
-    'hardware/samsung_slsi-linaro/exynos',
-    'hardware/samsung_slsi-linaro/graphics',
 ]
 
 lib_fixups: lib_fixups_user_type = {
